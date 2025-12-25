@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button onclick="start()">押して喋るんだ！</button>
+<p id="out"></p>
+
+<script>
+const rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+rec.lang = "ja-JP";
+
+function start() {
+  rec.start();
+}
+
+rec.onresult = async e => {
+  const text = e.results[0][0].transcript;
+  document.getElementById("out").innerText = "あなた: " + text;
+
+  // ここでAI APIに送る（省略）
+  const reply = "not output"; // 仮
+  const speech = new SpeechSynthesisUtterance(reply);
+  speech.lang = "ja-JP";
+  speechSynthesis.speak(speech);
+};
+</script>
+</body>
+</html>
